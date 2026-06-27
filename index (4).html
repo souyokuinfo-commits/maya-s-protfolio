@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maya Houei | 双翼デジタル 代表 - Tech AI Consultant & Video Creator</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&family=Noto+Sans+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ----------------------
+       Variables & Base
+    ----------------------- */
+    :root {
+      --bg-main: #0c0c0c;
+      --bg-sub: #141414;
+      --bg-light: #f5f0e8;
+      
+      --text-dark-bg: #ede8df;
+      --text-light-bg: #1a1a1a;
+      --text-aux: #6b6560;
+      
+      --accent: #3b82f6; /* ブルー系 */
+      --accent-aux: #fde047; /* イエロー系 */
+      
+      --font-en: 'Inter', sans-serif;
+      --font-jp: 'Noto Sans JP', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-dark-bg);
+      font-family: var(--font-en);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 日本語フォント適用とカーニング設定 */
+    .jp-text {
+      font-family: var(--font-jp);
+      font-feature-settings: "palt";
+      letter-spacing: 0.06em;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ----------------------
+       Typography
+    ----------------------- */
+    .section-title {
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .label {
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    /* ----------------------
+       Animations
+    ----------------------- */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ----------------------
+       Navigation
+    ----------------------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 4vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      transition: background-color 0.3s ease;
+    }
+
+    header.scrolled {
+      background-color: rgba(12, 12, 12, 0.85);
+      backdrop-filter: blur(8px);
+    }
+
+    .logo img {
+      height: 55px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 2px;
+      background-color: var(--text-dark-bg);
+      transition: 0.3s;
+    }
+
+    /* ----------------------
+       Hero Section
+    ----------------------- */
+    #hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 8vw;
+      overflow: hidden;
+    }
+
+    #particle-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: auto;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+    }
+
+    .hero-name {
+      font-size: clamp(4rem, 12vw, 10rem);
+      font-weight: 800;
+      line-height: 0.9;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.03em;
+    }
+
+    .stagger-char {
+      opacity: 0;
+      display: inline-block;
+      transform: translateY(20px);
+      animation: staggerIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes staggerIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .color-accent {
+      color: var(--accent);
+    }
+
+    .hero-catch {
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: 300;
+      color: var(--text-dark-bg);
+      margin-bottom: 3rem;
+      max-width: 600px;
+    }
+
+    .hero-catch strong {
+      color: var(--accent-aux);
+      font-weight: 700;
+    }
+
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      border: 1px solid var(--text-dark-bg);
+      border-radius: 50px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: all 0.3s ease;
+    }
+
+    .ghost-btn:hover {
+      background-color: var(--text-dark-bg);
+      color: var(--bg-main);
+    }
+
+    /* ----------------------
+       Works & Videos
+    ----------------------- */
+    #works {
+      padding: 8rem 0 8rem 8vw;
+      background-color: var(--bg-sub);
+    }
+
+    .works-header {
+      margin-bottom: 3rem;
+    }
+
+    .works-group-title {
+      font-size: clamp(1.2rem, 2vw, 1.8rem);
+      margin-bottom: 0.2rem;
+    }
+
+    .works-group-category {
+      font-size: 0.85rem;
+      color: var(--text-aux);
+      letter-spacing: 0.05em;
+    }
+
+    .horizontal-scroll-container {
+      display: flex;
+      gap: 3vw;
+      overflow-x: auto;
+      padding-right: 8vw;
+      cursor: grab;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .horizontal-scroll-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .horizontal-scroll-container:active {
+      cursor: grabbing;
+    }
+
+    .video-card {
+      flex: 0 0 auto;
+      width: 70vw;
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    /* iframeのレスポンシブスタイル */
+    .video-wrapper video,
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: none;
+    }
+
+    /* ----------------------
+       About & Service
+    ----------------------- */
+    #about {
+      background-color: var(--bg-light);
+      color: var(--text-light-bg);
+      padding: 10rem 8vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-bg-letter {
+      position: absolute;
+      top: 50%;
+      left: -2vw;
+      transform: translateY(-50%);
+      font-size: 35vw;
+      font-weight: 800;
+      color: var(--text-light-bg);
+      opacity: 0.04;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (min-width: 900px) {
+      .about-grid {
+        grid-template-columns: 4fr 6fr;
+      }
+      .about-grid > div:first-child {
+        padding-top: 5rem;
+      }
+    }
+
+    .about-heading {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 2rem;
+    }
+
+    .about-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+      color: #333;
+    }
+
+    .history-list {
+      border-left: 1px solid rgba(0,0,0,0.1);
+      padding-left: 2rem;
+    }
+
+    .history-item {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .history-item::before {
+      content: '';
+      position: absolute;
+      left: -2.35rem;
+      top: 0.4rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .history-year {
+      font-weight: 800;
+      font-family: var(--font-en);
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .history-desc {
+      font-size: 0.95rem;
+    }
+
+    /* ----------------------
+       Skills
+    ----------------------- */
+    #skills {
+      background-color: var(--bg-sub);
+      padding: 10rem 8vw;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      margin-top: 5rem;
+    }
+
+    .skill-card {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .skill-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: var(--accent);
+      stroke-width: 1.2px;
+      fill: none;
+      transition: filter 0.3s ease;
+    }
+
+    .skill-card:hover .skill-icon svg {
+      filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.6));
+    }
+
+    .skill-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-desc {
+      font-size: 0.9rem;
+      color: var(--text-aux);
+    }
+
+    /* ----------------------
+       Contact & Info Card Section
+    ----------------------- */
+    #contact {
+      background-color: var(--bg-main);
+      padding: 12rem 8vw;
+      text-align: center;
+    }
+
+    .contact-title {
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 2rem;
+    }
+
+    .contact-sub {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 4rem;
+      font-weight: 400;
+      line-height: 1.8;
+    }
+
+    .contact-card {
+      background-color: var(--bg-sub);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 3rem;
+      display: flex;
+      flex-direction: column; 
+      align-items: center;    
+      justify-content: center;
+      max-width: 900px;
+      margin: 0 auto 4rem auto;
+      text-align: center;      
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    .card-headline {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+      color: #fff;
+    }
+
+    .card-desc {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .card-desc .blue-text {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .card-info {
+      text-align: center;
+    }
+
+    .card-info-label {
+      font-size: 0.85rem;
+      color: var(--text-aux);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .card-email {
+      display: inline-block;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      margin-bottom: 0.5rem;
+      transition: opacity 0.3s;
+    }
+
+    .card-email:hover {
+      opacity: 0.8;
+    }
+
+    .card-company {
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .card-company strong {
+      font-weight: 700;
+      margin-right: 10px;
+    }
+
+    .sns-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .sns-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .sns-links a:hover {
+      border-color: var(--accent);
+      background-color: rgba(59, 130, 246, 0.1);
+    }
+
+    .sns-links svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--text-dark-bg);
+      stroke-width: 1.5;
+      fill: none;
+      transition: stroke 0.3s ease;
+    }
+
+    .sns-links a:hover svg {
+      stroke: var(--accent);
+    }
+
+    /* ----------------------
+       Footer
+    ----------------------- */
+    footer {
+      background-color: #0a0a0a;
+      padding: 3rem 8vw;
+      text-align: center;
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-aux));
+    }
+
+    .copyright {
+      font-size: 0.85rem;
+      color: var(--text-aux);
+      letter-spacing: 0.05em;
+    }
+
+    /* ----------------------
+       Responsive Media Queries
+    ----------------------- */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .video-card {
+        width: 85vw;
+      }
+      #hero {
+        padding-top: 80px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="header">
+    <a href="#" class="logo">
+      <img src="logo.png" alt="双翼デジタル">
+    </a>
+    <nav class="nav-links">
+      <a href="#works">Works</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <section id="hero">
+    <svg id="particle-svg"></svg>
+    
+    <div class="hero-content">
+      <span class="label fade-up">双翼デジタル 代表 / Tech AI Consultant & Video Creator</span>
+      <h1 class="hero-name" id="hero-name">
+        <span class="color-accent">Maya</span><br>
+        Houei
+      </h1>
+      <p class="hero-catch jp-text fade-up">
+        現場の課題、AIで<strong>"安く・早く"</strong>解決しませんか？
+      </p>
+      <div class="fade-up">
+        <a href="#works" class="ghost-btn">Works & Services →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="works-header fade-up">
+      <h2 class="section-title">Works</h2>
+      <h3 class="works-group-title jp-text">「各種講座・研修用コンテンツ制作」</h3>
+      <span class="works-group-category font-en">Slide & Video</span>
+    </div>
+    
+    <div class="horizontal-scroll-container fade-up" id="scroll-container">
+      
+      <div class="video-card">
+        <div class="video-wrapper">
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/jm2Ex5kAzDQ?si=juQPxrW-B54GUUe9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-wrapper">
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/dt3Ebi8qYDA?si=iFXjbkxjaTAmWCeS" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-wrapper">
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/PHR-1QsuYG0?si=K97hBHLzcj1Tv4CA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about-bg-letter">M</div>
+    
+    <div class="about-grid">
+      <div class="fade-up">
+        <span class="label">About Souyoku Digital</span>
+        <h2 class="about-heading jp-text">設備保全の専門家が<br>『現場目線』で伴走</h2>
+      </div>
+      
+      <div class="fade-up">
+        <p class="about-text jp-text">
+          技術職としての長年の現場経験をベースに、個人事業主（双翼デジタル代表）として技術系AIコンサルタントおよび動画クリエイターとして活動しています。<br><br>
+          「人手不足」「技術継承」といった現場の課題に対し、高額なシステムではなくスマホで始められる「小さなAI」の導入から、映像・スライド制作までワンストップで支援します。<br><br>
+          横浜・札幌の中小企業経営者様向けに『AI導入スポット相談』を展開中。
+        </p>
+        
+        <div class="history-list jp-text">
+          <div class="history-item">
+            <div class="history-year">1990</div>
+            <div class="history-desc">技術職として現場にてキャリアスタート</div>
+          </div>
+          <div class="history-item">
+            <div class="history-year">2021</div>
+            <div class="history-desc">フリーランスとして独立</div>
+          </div>
+          <div class="history-item">
+            <div class="history-year">2025</div>
+            <div class="history-desc">SHIFT AIにてAIについて本格的に学びをスタート</div>
+          </div>
+          <div class="history-item">
+            <div class="history-year">2026</div>
+            <div class="history-desc">社内講師及び副業AIコンサルタント（双翼デジタル）としてプロジェクトをディレクション</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="fade-up">
+      <h2 class="section-title">Skills</h2>
+    </div>
+    
+    <div class="skills-grid jp-text fade-up">
+      
+      <div class="skill-card">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="3"></circle>
+            <circle cx="5" cy="19" r="3"></circle>
+            <circle cx="19" cy="19" r="3"></circle>
+            <line x1="10.5" y1="7.5" x2="6.5" y2="16.5"></line>
+            <line x1="13.5" y1="7.5" x2="17.5" y2="16.5"></line>
+            <line x1="7.5" y1="19" x2="16.5" y2="19"></line>
+          </svg>
+        </div>
+        <h4 class="skill-title">コンサルタント</h4>
+        <p class="skill-desc">AI導入・業務改善支援・補助金計画策定</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+            <line x1="7" y1="2" x2="7" y2="22"></line>
+            <line x1="17" y1="2" x2="17" y2="22"></line>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <line x1="2" y1="7" x2="7" y2="7"></line>
+            <line x1="2" y1="17" x2="7" y2="17"></line>
+            <line x1="17" y1="17" x2="22" y2="17"></line>
+            <line x1="17" y1="7" x2="22" y2="7"></line>
+          </svg>
+        </div>
+        <h4 class="skill-title">映像＆動画製作</h4>
+        <p class="skill-desc">企画・撮影・編集</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="4" width="20" height="12" rx="2"></rect>
+            <path d="M8 21h8"></path>
+            <path d="M12 16v5"></path>
+            <path d="M22 8l-4-4-4 4"></path>
+            <path d="M18 4v8"></path>
+          </svg>
+        </div>
+        <h4 class="skill-title jp-text">各種講座用スライド製作</h4>
+        <p class="skill-desc jp-text">視覚的で伝わる資料作成</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+            <path d="M2 2l7.586 7.586"></path>
+            <circle cx="11" cy="11" r="2"></circle>
+          </svg>
+        </div>
+        <h4 class="skill-title jp-text">ライティング</h4>
+        <p class="skill-desc jp-text">記事・シナリオ執筆</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </div>
+        <h4 class="skill-title jp-text">非コードエンジニア</h4>
+        <p class="skill-desc jp-text">ツール連携・自動化構築</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="fade-up">
+      <h2 class="contact-title">
+        Let's Work<br>
+        <span class="color-accent">Together</span>
+      </h2>
+      <p class="contact-sub jp-text">
+        AI導入スポット相談（2時間）やプロジェクトのご相談など、お気軽にお問い合わせください。
+      </p>
+
+      <div class="contact-card jp-text">
+        
+        <h3 class="card-headline">まずは無料診断から！</h3>
+        <p class="card-desc">
+          AIチャットボットによる<br>
+          <span class="blue-text">「無料AIお悩み診断」</span>をお試しいただけます。<br>
+          アプリ不要、スマホですぐに診断可能です。
+        </p>
+        
+        <div class="card-info">
+          <span class="card-info-label">お問い合わせ・ご予約</span>
+          <a href="mailto:souyoku.info@gmail.com" class="card-email">souyoku.info@gmail.com</a>
+          <p class="card-company"><strong>双翼デジタル</strong> 代表：宝永 真弥</p>
+        </div>
+        
+      </div>
+      
+      <div class="sns-links">
+        <a href="#" target="_blank" aria-label="Facebook">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+        </a>
+        <a href="#" target="_blank" aria-label="LINE">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 11.5c0-4.69-4.7-8.5-10.5-8.5S1 6.81 1 11.5c0 4.22 3.84 7.78 9.04 8.4.43.12 1.01.38 1.16.84.14.43.04 1.34.04 1.34s-.05.69-.26 1.67c-.05.23-.22 1.19.98.65 1.21-.54 6.55-3.85 8.68-6.46 1.13-1.39 1.86-3.3 1.86-5.44z"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="jp-text">
+    <p class="copyright">&copy; 2026 双翼デジタル - AI導入支援 / 設備保全コンサルティング</p>
+  </footer>
+
+  <script>
+    // ----------------------
+    // Hero Text Stagger Animation
+    // ----------------------
+    document.addEventListener("DOMContentLoaded", () => {
+      const nameHeading = document.getElementById('hero-name');
+      const text = nameHeading.innerHTML;
+      const cleanText = text.replace(/<br>/g, '|'); 
+      
+      let newHTML = '';
+      let delay = 0;
+      let inTag = false;
+      let currentTag = '';
+
+      for (let i = 0; i < text.length; i++) {
+        if (text[i] === '<') {
+          inTag = true;
+          currentTag = '<';
+          continue;
+        }
+        if (inTag) {
+          currentTag += text[i];
+          if (text[i] === '>') {
+            inTag = false;
+            newHTML += currentTag;
+          }
+          continue;
+        }
+        
+        if (text[i] === ' ' || text[i] === '\n') {
+          newHTML += text[i];
+        } else {
+          newHTML += `<span class="stagger-char" style="animation-delay: ${delay}s">${text[i]}</span>`;
+          delay += 0.08;
+        }
+      }
+      nameHeading.innerHTML = newHTML;
+    });
+
+    // ----------------------
+    // Scroll Observer for Fade Up
+    // ----------------------
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-up').forEach(element => {
+      observer.observe(element);
+    });
+
+    // ----------------------
+    // Header Scroll State
+    // ----------------------
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // ----------------------
+    // Horizontal Scroll & Drag
+    // ----------------------
+    const scrollContainer = document.getElementById('scroll-container');
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    scrollContainer.addEventListener('mousedown', (e) => {
+      isDown = true;
+      scrollContainer.style.cursor = 'grabbing';
+      startX = e.pageX - scrollContainer.offsetLeft;
+      scrollLeft = scrollContainer.scrollLeft;
+    });
+    scrollContainer.addEventListener('mouseleave', () => {
+      isDown = false;
+      scrollContainer.style.cursor = 'grab';
+    });
+    scrollContainer.addEventListener('mouseup', () => {
+      isDown = false;
+      scrollContainer.style.cursor = 'grab';
+    });
+    scrollContainer.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - scrollContainer.offsetLeft;
+      const walk = (x - startX) * 2; 
+      scrollContainer.scrollLeft = scrollLeft - walk;
+    });
+
+    scrollContainer.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        return; 
+      }
+      const atLeftEdge = scrollContainer.scrollLeft <= 0;
+      const atRightEdge = Math.ceil(scrollContainer.scrollLeft + scrollContainer.clientWidth) >= scrollContainer.scrollWidth;
+
+      if (e.deltaY > 0 && !atRightEdge) {
+        e.preventDefault();
+        scrollContainer.scrollLeft += e.deltaY;
+      } else if (e.deltaY < 0 && !atLeftEdge) {
+        e.preventDefault();
+        scrollContainer.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+
+    // ----------------------
+    // SVG Particle Background
+    // ----------------------
+    const svg = document.getElementById('particle-svg');
+    const particles = [];
+    const numParticles = 25;
+    
+    const linesPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    linesPath.setAttribute("stroke", "rgba(59, 130, 246, 0.15)"); 
+    linesPath.setAttribute("stroke-width", "0.5");
+    linesPath.setAttribute("fill", "none");
+    svg.appendChild(linesPath);
+
+    for (let i = 0; i < numParticles; i++) {
+      const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      const r = Math.random() * 1.5 + 1; 
+      const isAccent = Math.random() > 0.5;
+      
+      circle.setAttribute("r", r);
+      circle.setAttribute("fill", isAccent ? "#3b82f6" : "#ffffff");
+      circle.setAttribute("opacity", Math.random() * 0.2 + 0.3);
+      
+      svg.appendChild(circle);
+      
+      particles.push({
+        el: circle,
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5
+      });
+    }
+
+    let mouseX = -1000;
+    let mouseY = -1000;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animateParticles() {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      let pathData = "";
+
+      particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        const dx = mouseX - p.x;
+        const dy = mouseY - p.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 150) {
+          p.x += dx * 0.005;
+          p.y += dy * 0.005;
+        }
+
+        p.el.setAttribute("cx", p.x);
+        p.el.setAttribute("cy", p.y);
+
+        for (let j = i + 1; j < numParticles; j++) {
+          const p2 = particles[j];
+          const ddx = p.x - p2.x;
+          const ddy = p.y - p2.y;
+          const ddist = Math.sqrt(ddx * ddx + ddy * ddy);
+          
+          if (ddist < 150) {
+            pathData += `M${p.x},${p.y} L${p2.x},${p2.y} `;
+          }
+        }
+      });
+
+      linesPath.setAttribute("d", pathData);
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', () => {
+      particles.forEach(p => {
+        if(p.x > window.innerWidth) p.x = window.innerWidth - 10;
+        if(p.y > window.innerHeight) p.y = window.innerHeight - 10;
+      });
+    });
+
+    animateParticles();
+  </script>
+</body>
+</html>
